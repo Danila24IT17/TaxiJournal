@@ -227,8 +227,8 @@ class MainActivity:ComponentActivity(){
                         item{Action(getString(R.string.label_59)){m.go(15)}}
                         items(d.types){x->Panel(x.name,getString(R.string.label_60)){m.go(15,x.id)}}
                     }
-                    if(p==14)items(d.cars){x->Panel(x.brand+" "+x.model,x.plate){}}
-                    if(p in listOf(4,5,7,9,10,12,14,15))item{
+                    if(p==14)items(d.cars.reversed()){x->Panel(x.brand+" "+x.model,x.plate){}}
+                    if(p in listOf(4,5,7,9,10,12,14,15))item(key=if(p==14)d.cars.size else -1){
                         val ride=p==7||p==9
                         val cost=p==10||p==12
                         var a by rememberSaveable{mutableStateOf(when(p){
