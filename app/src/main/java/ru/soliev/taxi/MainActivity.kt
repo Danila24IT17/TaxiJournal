@@ -175,6 +175,7 @@ class MainActivity:ComponentActivity(){
                         }
                         item{Action(if(filters)getString(R.string.label_39) else getString(R.string.label_40),true){filters=!filters}}
                         if(filters){
+                            if(p==1 && rides.isEmpty())item{Text(getString(R.string.label_50))}
                             item{Pick(getString(R.string.label_41),listOf(0L to getString(R.string.label_42))+shifts,sid){sid=it}}
                             if(p==2)item{Pick(getString(R.string.label_20),listOf(0L to getString(R.string.label_42))+types,cat){cat=it}}
                             item{Field(getString(R.string.label_43),from){from=it}}
@@ -189,7 +190,7 @@ class MainActivity:ComponentActivity(){
                             item{Text(getString(R.string.label_49),color=Color.Red)}
                         }else when(p){
                             1->{
-                                if(rides.isEmpty())item{Text(getString(R.string.label_50))}
+                                if(!filters && rides.isEmpty())item{Text(getString(R.string.label_50))}
                                 items(rides){x->Panel(money(x.amount)+" ₽    /    "+x.distance_km+getString(R.string.label_32),
                                     x.ride_at.replace('T',' ')+"   ·   "+ref(x.shift_id)+"\n"+x.note){m.go(8,x.id)}}
                             }
@@ -301,3 +302,4 @@ class MainActivity:ComponentActivity(){
         }
     }
 }
+
