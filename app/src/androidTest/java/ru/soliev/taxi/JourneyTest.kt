@@ -70,9 +70,18 @@ class JourneyTest {
     }
     @Test fun car(){
         tap("Мой автомобиль");fill(0,"Lada");fill(1,"Vesta");fill(2,"123");tap("Сохранить")
-        see("Укажите модель");fill(2,"А123ВС58");tap("Сохранить");see("Lada Vesta");shot("car")
+        see("Укажите модель");fill(2,"А123ВС58");tap("Сохранить");see("Lada Vesta");shot("car");ui.onNodeWithText("Lada").assertDoesNotExist()
+    }
+    @Test fun largeAmount(){
+        open();tap("Добавить поездку");fill(0,"10000000");fill(1,"10");tap("Сохранить")
+        tap("10000000,00 ₽    /    10.0 км");tap("Изменить");tap("Сохранить");see("Добавить поездку")
+    }
+    @Test fun protectedType(){
+        tap("Добавить расход");fill(0,"100");tap("Сохранить");see("Без смены")
+        tap("Типы расходов");tap("Топливо");tap("Удалить");tap("Подтвердить");see("Категория используется")
     }
     @Test fun restart(){
         ride();ui.activityRule.scenario.recreate();see("Вокзал");tap("Смены");see("Закрыть смену")
     }
 }
+
