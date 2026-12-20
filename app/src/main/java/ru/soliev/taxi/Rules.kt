@@ -9,7 +9,7 @@ fun meter(s:String)=s.toIntOrNull()?.takeIf{it>=0}
 fun validDate(s:String)=runCatching{ LocalDate.parse(s) }.isSuccess
 fun validTime(s:String)=s.length==16 && runCatching{LocalDateTime.parse(s.replace(' ','T'))}.isSuccess
 fun plate(s:String)=s.uppercase().replace(" ","").takeIf{it.matches(Regex("[АВЕКМНОРСТУХ][0-9]{3}[АВЕКМНОРСТУХ]{2}[0-9]{2,3}"))}
-fun money(n:Double)=String.format(Locale("ru"),"%.2f",n)
+fun money(n:Double)=String.format(Locale.forLanguageTag("ru"),"%.2f",n)
 fun now()=LocalDateTime.now().withSecond(0).withNano(0).toString()
 data class Totals(val gross:Double,val spent:Double,val count:Int){
     val net get()=gross-spent
@@ -20,4 +20,5 @@ fun search(rows:List<Ride>,q:String="",sid:Long?=null,from:String="",to:String="
     rows.filter{it.note.contains(q.trim(),true) && (sid==null || it.shift_id==sid) &&
         it.ride_at.take(10)>=from && (to.isBlank() || it.ride_at.take(10)<=to) && it.amount>=min}
         .let{if(byAmount) it.sortedByDescending{r->r.amount} else it.sortedByDescending{r->r.ride_at}}
+
 

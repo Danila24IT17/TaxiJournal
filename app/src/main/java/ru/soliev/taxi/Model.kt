@@ -12,6 +12,7 @@ data class Snapshot(val shifts:List<Shift>,val rides:List<Ride>,val costs:List<E
 }
 class Repository(app:Application){
     private val db=Room.databaseBuilder(app,TaxiDb::class.java,"taxi.db").addCallback(TaxiDb.init).build()
+    fun close()=db.close()
     fun load(change:Journal.()->Unit):Snapshot = db.runInTransaction(java.util.concurrent.Callable {
         with(db.journal()){
             change()
@@ -44,5 +45,6 @@ class Model(app:Application):AndroidViewModel(app){
         }
     }
     init{save(0){}}
-    override fun onCleared(){super.onCleared()}
+    override fun onCleared(){repo.close();super.onCleared()}
 }
+
