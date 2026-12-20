@@ -27,8 +27,8 @@ val shape=RoundedCornerShape(16.dp)
 
 class MainActivity:ComponentActivity(){
     private val vm:Model by viewModels()
-    override fun onCreate(state:Bundle?){
-        super.onCreate(state)
+    override fun onCreate(savedInstanceState:Bundle?){
+        super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent{
             MaterialTheme(colorScheme=lightColorScheme(primary=mint,background=paper,surface=Color.White)){
@@ -232,8 +232,8 @@ class MainActivity:ComponentActivity(){
                         val ride=p==7||p==9
                         val cost=p==10||p==12
                         var a by rememberSaveable{mutableStateOf(when(p){
-                            9->r!!.amount.toString();12->e!!.amount.toString();15->type?.name.orEmpty();else->""})}
-                        var b by rememberSaveable{mutableStateOf(if(p==9)r!!.distance_km.toString() else "")}
+                            9->money(r!!.amount);12->money(e!!.amount);15->type?.name.orEmpty();else->""})}
+                        var b by rememberSaveable{mutableStateOf(if(p==9)money(r!!.distance_km) else "")}
                         var note by rememberSaveable{mutableStateOf(when(p){9->r!!.note;12->e!!.note;else->""})}
                         var time by rememberSaveable{mutableStateOf(when(p){9->r!!.ride_at;12->e!!.spent_at;else->now()}.replace('T',' '))}
                         var group by rememberSaveable{mutableLongStateOf(if(p==12)e!!.expense_type_id else types.firstOrNull()?.first?:0L)}
