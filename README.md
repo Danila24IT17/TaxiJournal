@@ -4,9 +4,17 @@
 
 Водитель открывает смену, записывает поездки и расходы, сверяет показания одометра и выгружает сводку. Программа работает офлайн. Kotlin, Jetpack Compose, ViewModel, Coroutines, Room и SQLite. Android 8.0 и выше.
 
+[Скачать APK](https://github.com/Danila24IT17/TaxiJournal/releases/download/v1.0/TaxiJournal-1.0.apk) · [Итоговый отчёт](<Итоговый отчёт — Солиев.pdf>) · [Задания 01–08](docs/) · [Тест-кейсы](docs/07_Тест-кейсы_Солиев.xlsx)
+
+[Макеты Figma](https://www.figma.com/design/nzGyjOwDQdx22M76TsOnO5/Taxi-Journal?node-id=1-1291) · [Интерактивный прототип](https://www.figma.com/proto/nzGyjOwDQdx22M76TsOnO5/Taxi-Journal?page-id=1%3A1289&node-id=1-1291&starting-point-node-id=1%3A1291&scaling=min-zoom)
+
+## Проверки
+
+В [протоколах](Протоколы_07/) собраны результаты 66 успешных запусков. На JVM выполнен 21 тест, на Android 8 и 14 — по 13 проверок базы и 9 сценариев интерфейса. Отдельный тест на Android 14 измеряет время поиска и открытия статистики на 5 000 поездках.
+
 ## Сборка и запуск
 
-Открыть папку TaxiJournal в Android Studio с установленным Android SDK 37. Выбрать встроенную JDK, выполнить Gradle Sync и запустить app. Для установки без сборки открыть TaxiJournal-1.0.apk на смартфоне.
+Открыть корень репозитория в Android Studio с установленным Android SDK 37. Выбрать встроенную JDK, выполнить Gradle Sync и запустить app. Для установки без сборки открыть TaxiJournal-1.0.apk на смартфоне.
 
 ```powershell
 .\gradlew.bat assembleDebug
