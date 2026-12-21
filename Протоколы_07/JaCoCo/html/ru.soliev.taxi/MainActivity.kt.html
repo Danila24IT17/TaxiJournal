@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MainActivity.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">ru.soliev.taxi</a> &gt; <span class="el_source">MainActivity.kt</span></div><h1>MainActivity.kt</h1><pre class="source lang-java linenums">package ru.soliev.taxi
+
+import android.os.Bundle
+import androidx.activity.*
+import androidx.activity.compose.*
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.*
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.*
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.*
+
+<span class="fc" id="L21">val ink=Color(0xff142638)</span>
+<span class="fc" id="L22">val mint=Color(0xff006857)</span>
+<span class="fc" id="L23">val yellow=Color(0xffffd354)</span>
+<span class="fc" id="L24">val paper=Color(0xfff1f4f6)</span>
+<span class="fc" id="L25">val full=Modifier.fillMaxWidth()</span>
+<span class="fc" id="L26">val shape=RoundedCornerShape(16.dp)</span>
+
+<span class="fc" id="L28">class MainActivity:ComponentActivity(){</span>
+<span class="fc" id="L29">    private val vm:Model by viewModels()</span>
+    override fun onCreate(savedInstanceState:Bundle?){
+<span class="fc" id="L31">        super.onCreate(savedInstanceState)</span>
+<span class="fc" id="L32">        enableEdgeToEdge()</span>
+<span class="fc" id="L33">        setContent{</span>
+<span class="fc" id="L34">            MaterialTheme(colorScheme=lightColorScheme(primary=mint,background=paper,surface=Color.White)){</span>
+<span class="fc" id="L35">                Dashboard(vm)</span>
+<span class="fc" id="L36">            }</span>
+<span class="fc" id="L37">        }</span>
+<span class="fc" id="L38">    }</span>
+
+<span class="fc bfc" id="L40" title="All 2 branches covered.">    @Composable fun Action(label:String,alt:Boolean=false,click:()-&gt;Unit){</span>
+<span class="fc" id="L41">        Button(onClick=click,modifier=full.heightIn(min=50.dp),shape=shape,</span>
+<span class="fc bfc" id="L42" title="All 2 branches covered.">            colors=ButtonDefaults.buttonColors(if(alt)Color.White else yellow,ink)){</span>
+<span class="fc" id="L43">            Text(label,fontWeight=FontWeight.Bold,fontSize=16.sp)</span>
+<span class="fc" id="L44">        }</span>
+<span class="fc" id="L45">    }</span>
+<span class="fc" id="L46">    @Composable fun Panel(head:String,body:String,click:()-&gt;Unit){</span>
+<span class="fc" id="L47">        Column(full.background(Color.White,shape).clickable(onClick=click).padding(17.dp)){</span>
+<span class="fc" id="L48">            Text(head,color=ink,fontWeight=FontWeight.Bold,fontSize=17.sp)</span>
+<span class="fc" id="L49">            Spacer(Modifier.height(5.dp))</span>
+<span class="fc" id="L50">            Text(body,color=Color(0xff485c68),fontSize=14.sp)</span>
+<span class="fc" id="L51">        }</span>
+<span class="fc" id="L52">    }</span>
+<span class="fc" id="L53">    @Composable fun Field(label:String,s:String,set:(String)-&gt;Unit){</span>
+<span class="fc bfc" id="L54" title="All 2 branches covered.">        OutlinedTextField(s,{set(it);vm.error=&quot;&quot;},modifier=full,label={Text(label)},singleLine=true,shape=shape)</span>
+<span class="fc" id="L55">    }</span>
+<span class="fc" id="L56">    @Composable fun Pick(label:String,items:List&lt;Pair&lt;Long,String&gt;&gt;,value:Long,set:(Long)-&gt;Unit){</span>
+<span class="pc" id="L57">        var expanded by remember{mutableStateOf(false)}</span>
+<span class="fc" id="L58">        Box{</span>
+<span class="pc bpc" id="L59" title="2 of 8 branches missed.">            Action(label+&quot;  В·  &quot;+items.find{it.first==value}?.second+&quot;  в–ѕ&quot;,true){expanded=true}</span>
+<span class="pc" id="L60">            DropdownMenu(expanded,{expanded=false}){</span>
+<span class="nc" id="L61">                items.forEach{(id,title)-&gt; DropdownMenuItem({Text(title)},{set(id);expanded=false})}</span>
+<span class="nc" id="L62">            }</span>
+<span class="fc" id="L63">        }</span>
+<span class="fc" id="L64">    }</span>
+<span class="fc" id="L65">    @Composable fun Summary(t:Totals,title:String){</span>
+<span class="fc" id="L66">        Column(full.background(ink,shape).padding(20.dp)){</span>
+<span class="fc" id="L67">            Text(title,color=Color.White,fontSize=15.sp)</span>
+<span class="fc" id="L68">            Text(money(t.net)+&quot; в‚Ѕ&quot;,color=yellow,fontWeight=FontWeight.Bold,fontSize=34.sp)</span>
+<span class="fc" id="L69">            Text(getString(R.string.label_2).fmt(money(t.gross),money(t.spent)),color=Color.White,fontSize=14.sp)</span>
+<span class="fc" id="L70">            Spacer(Modifier.height(14.dp))</span>
+<span class="fc" id="L71">            Text(getString(R.string.label_3).fmt(t.count,money(t.average)),color=Color.White,fontSize=14.sp)</span>
+<span class="fc" id="L72">        }</span>
+<span class="fc" id="L73">    }</span>
+<span class="fc" id="L74">    fun String.fmt(vararg a:Any)=format(*a)</span>
+<span class="fc" id="L75">    @Composable fun Dashboard(m:Model){</span>
+<span class="fc" id="L76">        val d=m.data</span>
+<span class="pc bpc" id="L77" title="2 of 6 branches missed.">        if(d==null){Box(Modifier.safeDrawingPadding()){Text(m.error.ifEmpty{getString(R.string.label_4)})};return}</span>
+<span class="fc" id="L78">        val p=m.page</span>
+<span class="fc" id="L79">        val id=m.selected</span>
+<span class="fc" id="L80">        val active=d.active</span>
+<span class="fc" id="L81">        val tabs=listOf(getString(R.string.label_5),getString(R.string.label_6),getString(R.string.label_7),getString(R.string.label_8))</span>
+<span class="fc" id="L82">        val titles=tabs+listOf(getString(R.string.label_9),getString(R.string.label_10),getString(R.string.label_11).fmt(id),</span>
+<span class="fc" id="L83">            getString(R.string.label_12),getString(R.string.label_13),getString(R.string.label_14),getString(R.string.label_15),getString(R.string.label_16),getString(R.string.label_17),</span>
+<span class="fc" id="L84">            getString(R.string.label_18),getString(R.string.label_19),getString(R.string.label_20))</span>
+<span class="fc bfc" id="L85" title="All 16 branches covered.">        val tab=when(p){in 7..9-&gt;1;in 10..13,15-&gt;2;3-&gt;3;else-&gt;0}</span>
+<span class="fc bfc" id="L86" title="All 2 branches covered.">        val parent=if(p==15)13 else tab</span>
+<span class="pc bpc" id="L87" title="2 of 4 branches missed.">        BackHandler(p!=0){m.go(if(p&lt;4)0 else parent)}</span>
+<span class="fc" id="L88">        Scaffold(modifier=Modifier.safeDrawingPadding().imePadding(),bottomBar={</span>
+<span class="fc" id="L89">            Row(full.background(Color.White).padding(vertical=6.dp)){</span>
+<span class="fc" id="L90">                tabs.forEachIndexed{i,s-&gt;</span>
+<span class="fc" id="L91">                    Column(Modifier.weight(1f).clickable{m.go(i)}.padding(vertical=6.dp),</span>
+<span class="fc" id="L92">                        horizontalAlignment=androidx.compose.ui.Alignment.CenterHorizontally){</span>
+<span class="fc" id="L93">                        Text(listOf(&quot;в–¤&quot;,&quot;в†—&quot;,&quot;в€’&quot;,&quot;в–Ґ&quot;)[i],color=ink,fontSize=21.sp,</span>
+<span class="fc bfc" id="L94" title="All 2 branches covered.">                            modifier=Modifier.background(if(tab==i)yellow else Color.White,shape).padding(horizontal=18.dp))</span>
+<span class="fc" id="L95">                        Text(s,fontSize=12.sp,color=ink,fontWeight=FontWeight.Bold)</span>
+<span class="fc" id="L96">                    }</span>
+<span class="fc" id="L97">                }</span>
+<span class="fc" id="L98">            }</span>
+<span class="fc" id="L99">        }){pad-&gt;</span>
+<span class="fc" id="L100">          key(p,id){</span>
+<span class="fc" id="L101">            var confirm by rememberSaveable{mutableStateOf(false)}</span>
+<span class="fc" id="L102">            var query by rememberSaveable{mutableStateOf(&quot;&quot;)}</span>
+<span class="pc" id="L103">            var from by rememberSaveable{mutableStateOf(&quot;&quot;)}</span>
+<span class="pc" id="L104">            var to by rememberSaveable{mutableStateOf(&quot;&quot;)}</span>
+<span class="pc" id="L105">            var min by rememberSaveable{mutableStateOf(&quot;&quot;)}</span>
+<span class="pc" id="L106">            var sid by rememberSaveable{mutableLongStateOf(0)}</span>
+<span class="pc" id="L107">            var cat by rememberSaveable{mutableLongStateOf(0)}</span>
+<span class="pc" id="L108">            var sort by rememberSaveable{mutableStateOf(false)}</span>
+<span class="fc" id="L109">            var filters by rememberSaveable{mutableStateOf(false)}</span>
+<span class="fc" id="L110">            val shifts=d.shifts.map{it.id to &quot;в„–&quot;+it.id+&quot; В· &quot;+it.started_at.take(10)}</span>
+<span class="fc" id="L111">            val types=d.types.map{it.id to it.name}</span>
+<span class="fc bfc" id="L112" title="All 6 branches covered.">            val shift=d.shifts.find{it.id==id}</span>
+<span class="fc bfc" id="L113" title="All 6 branches covered.">            val r=d.rides.find{it.id==id}</span>
+<span class="fc bfc" id="L114" title="All 6 branches covered.">            val e=d.costs.find{it.id==id}</span>
+<span class="fc bfc" id="L115" title="All 6 branches covered.">            val type=d.types.find{it.id==id}</span>
+<span class="pc bpc" id="L116" title="1 of 2 branches missed.">            fun category(n:Long)=d.types.first{it.id==n}.name</span>
+<span class="fc" id="L117">            val noShift=getString(R.string.label_21)</span>
+<span class="fc bfc" id="L118" title="All 2 branches covered.">            fun ref(n:Long?)=if(n==null)noShift else getString(R.string.label_11).fmt(n)</span>
+<span class="pc bpc" id="L119" title="2 of 4 branches missed.">            val filterId=sid.takeIf{it!=0L}</span>
+<span class="fc" id="L120">            val rides=remember(d,query,filterId,from,to,min,sort){</span>
+<span class="pc bpc" id="L121" title="1 of 2 branches missed.">                search(d.rides,query,filterId,from,to,positive(min)?:0.0,sort)</span>
+            }
+<span class="pc bpc" id="L123" title="8 of 10 branches missed.">            val costs=d.costs.filter{(cat==0L || cat==it.expense_type_id) &amp;&amp; (sid==0L || sid==it.shift_id)</span>
+<span class="pc bpc" id="L124" title="4 of 6 branches missed.">                &amp;&amp; it.spent_at.take(10)&gt;=from &amp;&amp; (to.isBlank() || it.spent_at.take(10)&lt;=to)}</span>
+<span class="fc" id="L125">            val t=totals(rides,costs)</span>
+<span class="pc" id="L126">            var csv by rememberSaveable{mutableStateOf(&quot;&quot;)}</span>
+<span class="fc" id="L127">            val export=rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument(&quot;text/csv&quot;)){uri-&gt;</span>
+<span class="nc bnc" id="L128" title="All 2 branches missed.">                if(uri!=null)lifecycleScope.launch{</span>
+<span class="nc bnc" id="L129" title="All 4 branches missed.">                    runCatching{withContext(Dispatchers.IO){checkNotNull(contentResolver.openOutputStream(uri)).bufferedWriter().use{it.write(csv)}}}</span>
+<span class="nc bnc" id="L130" title="All 2 branches missed.">                        .onFailure{m.error=getString(R.string.label_22)}</span>
+<span class="nc" id="L131">                }</span>
+<span class="nc" id="L132">            }</span>
+<span class="fc" id="L133">            Column(Modifier.padding(pad).padding(horizontal=16.dp)){</span>
+<span class="fc" id="L134">                Row(full.padding(vertical=12.dp),verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){</span>
+<span class="pc bfc" id="L135" title="All 2 branches covered.">                    if(p&gt;=4)TextButton({m.go(parent)}){Text(getString(R.string.label_23))}</span>
+<span class="fc" id="L136">                    Text(titles[p],fontSize=24.sp,fontWeight=FontWeight.Bold,color=ink,modifier=Modifier.weight(1f))</span>
+<span class="fc bfc" id="L137" title="All 2 branches covered.">                    if(p==0)TextButton({m.go(14)}){Text(getString(R.string.label_19))}</span>
+<span class="fc" id="L138">                }</span>
+<span class="fc bfc" id="L139" title="All 2 branches covered.">                if(m.error!=&quot;&quot;)Text(m.error,color=Color(0xffa01b18),modifier=full.padding(bottom=8.dp))</span>
+<span class="fc" id="L140">                LazyColumn(verticalArrangement=Arrangement.spacedBy(10.dp),contentPadding=PaddingValues(bottom=18.dp)){</span>
+<span class="fc bfc" id="L141" title="All 2 branches covered.">                    if(p==0){</span>
+<span class="fc" id="L142">                        item{</span>
+<span class="fc bfc" id="L143" title="All 2 branches covered.">                            if(active==null){</span>
+<span class="pc" id="L144">                                Panel(getString(R.string.label_24),getString(R.string.label_25)){m.go(4)}</span>
+<span class="fc" id="L145">                            }else{</span>
+<span class="pc bpc" id="L146" title="3 of 6 branches missed.">                                Summary(totals(d.rides.filter{it.shift_id==active.id},d.costs.filter{it.shift_id==active.id}),</span>
+<span class="fc" id="L147">                                    getString(R.string.label_26).fmt(active.id))</span>
+                            }
+<span class="fc" id="L149">                        }</span>
+<span class="fc bfc" id="L150" title="All 2 branches covered.">                        if(active==null)item{Action(getString(R.string.label_9)){m.go(4)}}</span>
+<span class="fc" id="L151">                        else item{Action(getString(R.string.label_27)){m.go(7)}}</span>
+<span class="fc" id="L152">                        item{Action(getString(R.string.label_28),true){m.go(10)}}</span>
+<span class="pc bfc" id="L153" title="All 2 branches covered.">                        if(active!=null)item{Action(getString(R.string.label_10),true){m.go(5)}}</span>
+<span class="fc" id="L154">                        item{Text(getString(R.string.label_29),fontSize=19.sp,fontWeight=FontWeight.Bold)}</span>
+<span class="fc" id="L155">                        items(d.shifts){s-&gt;Panel(ref(s.id)+&quot;   В·   &quot;+if(s.ended_at==null)getString(R.string.label_30) else getString(R.string.label_31),</span>
+<span class="fc" id="L156">                            s.started_at.replace('T',' ')+&quot;    /    &quot;+s.start_odometer+getString(R.string.label_32)){m.go(6,s.id)}}</span>
+                    }
+<span class="pc bpc" id="L158" title="1 of 4 branches missed.">                    if(p==6 &amp;&amp; shift!=null){</span>
+<span class="pc bnc" id="L159" title="All 6 branches missed.">                        item{Summary(totals(d.rides.filter{it.shift_id==id},d.costs.filter{it.shift_id==id}),getString(R.string.label_33))}</span>
+<span class="pc bpc" id="L160" title="2 of 4 branches missed.">                        item{Panel(shift.started_at.replace('T',' ')+&quot; вЂ” &quot;+(shift.ended_at?.replace('T',' ')?: getString(R.string.label_30)),</span>
+<span class="pc bpc" id="L161" title="1 of 2 branches missed.">                            getString(R.string.label_34)+shift.start_odometer+&quot; в†’ &quot;+(shift.end_odometer?:&quot;вЂ¦&quot;)+getString(R.string.label_35)+</span>
+<span class="pc bpc" id="L162" title="1 of 2 branches missed.">                            getString(R.string.label_36)+(shift.end_odometer?.minus(shift.start_odometer)?:&quot;вЂ¦&quot;)+getString(R.string.label_35)+shift.note){}}</span>
+<span class="pc bpc" id="L163" title="1 of 2 branches missed.">                        if(shift==active)item{Action(getString(R.string.label_10)){m.go(5)}}</span>
+<span class="pc" id="L164">                        item{Action(getString(R.string.label_37),true){confirm=true}}</span>
+                    }
+
+<span class="fc bfc" id="L167" title="All 6 branches covered.">                    if(p in 1..3){</span>
+<span class="fc bfc" id="L168" title="All 2 branches covered.">                        if(p==1){</span>
+<span class="pc bpc" id="L169" title="3 of 4 branches missed.">                            item{Action(if(active==null)getString(R.string.label_9) else getString(R.string.label_27)){m.go(if(active==null)4 else 7)}}</span>
+<span class="fc" id="L170">                            item{Field(getString(R.string.label_38),query){query=it}}</span>
+                        }
+<span class="fc bfc" id="L172" title="All 2 branches covered.">                        if(p==2){</span>
+<span class="pc" id="L173">                            item{Action(getString(R.string.label_28)){m.go(10)}}</span>
+<span class="fc" id="L174">                            item{Action(getString(R.string.label_18),true){m.go(13)}}</span>
+                        }
+<span class="pc bpc" id="L176" title="1 of 4 branches missed.">                        item{Action(if(filters)getString(R.string.label_39) else getString(R.string.label_40),true){filters=!filters}}</span>
+<span class="fc bfc" id="L177" title="All 2 branches covered.">                        if(filters){</span>
+<span class="pc bpc" id="L178" title="1 of 4 branches missed.">                            if(p==1 &amp;&amp; rides.isEmpty())item{Text(getString(R.string.label_50))}</span>
+<span class="pc" id="L179">                            item{Pick(getString(R.string.label_41),listOf(0L to getString(R.string.label_42))+shifts,sid){sid=it}}</span>
+<span class="pc bpc" id="L180" title="1 of 2 branches missed.">                            if(p==2)item{Pick(getString(R.string.label_20),listOf(0L to getString(R.string.label_42))+types,cat){cat=it}}</span>
+<span class="pc" id="L181">                            item{Field(getString(R.string.label_43),from){from=it}}</span>
+<span class="pc" id="L182">                            item{Field(getString(R.string.label_44),to){to=it}}</span>
+<span class="pc bpc" id="L183" title="1 of 2 branches missed.">                            if(p==1){</span>
+<span class="pc" id="L184">                                item{Field(getString(R.string.label_45),min){min=it}}</span>
+<span class="pc bnc" id="L185" title="All 4 branches missed.">                                item{Action(if(sort)getString(R.string.label_46) else getString(R.string.label_47),true){sort=!sort}}</span>
+                            }
+<span class="pc" id="L187">                            item{TextButton({sid=0;cat=0;from=&quot;&quot;;to=&quot;&quot;;min=&quot;&quot;;query=&quot;&quot;;sort=false}){Text(getString(R.string.label_48))}}</span>
+                        }
+<span class="pc bpc" id="L189" title="11 of 14 branches missed.">                        if((from!=&quot;&quot;&amp;&amp;!validDate(from))||(to!=&quot;&quot;&amp;&amp;(!validDate(to)||from&gt;to))||(min!=&quot;&quot;&amp;&amp;positive(min)==null)){</span>
+<span class="nc" id="L190">                            item{Text(getString(R.string.label_49),color=Color.Red)}</span>
+<span class="fc bfc" id="L191" title="All 3 branches covered.">                        }else when(p){</span>
+                            1-&gt;{
+<span class="fc bfc" id="L193" title="All 4 branches covered.">                                if(!filters &amp;&amp; rides.isEmpty())item{Text(getString(R.string.label_50))}</span>
+<span class="fc" id="L194">                                items(rides){x-&gt;Panel(money(x.amount)+&quot; в‚Ѕ    /    &quot;+x.distance_km+getString(R.string.label_32),</span>
+<span class="fc" id="L195">                                    x.ride_at.replace('T',' ')+&quot;   В·   &quot;+ref(x.shift_id)+&quot;\n&quot;+x.note){m.go(8,x.id)}}</span>
+                            }
+                            2-&gt;{
+<span class="fc bfc" id="L198" title="All 2 branches covered.">                                if(costs.isEmpty())item{Text(getString(R.string.label_51))}</span>
+<span class="fc" id="L199">                                items(costs){x-&gt;Panel(category(x.expense_type_id)+&quot;    /    &quot;+money(x.amount)+&quot; в‚Ѕ&quot;,</span>
+<span class="fc" id="L200">                                    x.spent_at.replace('T',' ')+&quot;   В·   &quot;+ref(x.shift_id)+&quot;\n&quot;+x.note){m.go(11,x.id)}}</span>
+                            }
+                            else-&gt;{
+<span class="pc bpc" id="L203" title="1 of 2 branches missed.">                                item{Summary(t,if(sid==0L)getString(R.string.label_52) else ref(sid))}</span>
+<span class="fc" id="L204">                                item{Text(getString(R.string.label_53),fontSize=19.sp,fontWeight=FontWeight.Bold)}</span>
+<span class="pc bpc" id="L205" title="3 of 6 branches missed.">                                val groups=if(sid==0L&amp;&amp;from==&quot;&quot;&amp;&amp;to==&quot;&quot;)d.groups else costs.groupBy{it.expense_type_id}.map{(n,g)-&gt;</span>
+<span class="nc bnc" id="L206" title="All 2 branches missed.">                                    Breakdown(category(n),g.sumOf{it.amount},g.size,g.map{it.amount}.average())}</span>
+<span class="pc bpc" id="L207" title="1 of 2 branches missed.">                                if(groups.isEmpty())item{Text(getString(R.string.label_54))}</span>
+<span class="fc" id="L208">                                items(groups){g-&gt;Panel(g.name+&quot;    &quot;+money(g.total)+&quot; в‚Ѕ&quot;,</span>
+<span class="pc" id="L209">                                    money(100*g.total/t.spent)+&quot; %    /    &quot;+g.count+&quot; Г— &quot;+money(g.average)+&quot; в‚Ѕ&quot;){}}</span>
+<span class="fc" id="L210">                                item{Action(getString(R.string.label_55)){</span>
+<span class="nc" id="L211">                                    csv=&quot;\uFEFF&quot;+getString(R.string.label_56)+&quot;\r\n&quot;+</span>
+<span class="nc" id="L212">                                        listOf(t.count,money(t.gross),money(t.spent),money(t.net),money(t.average)).joinToString(&quot;;&quot;)</span>
+<span class="nc" id="L213">                                    export.launch(&quot;taxi.csv&quot;)</span>
+<span class="pc" id="L214">                                }}</span>
+                            }
+                        }
+                    }
+<span class="pc bpc" id="L218" title="2 of 8 branches missed.">                    if(p==8&amp;&amp;r!=null || p==11&amp;&amp;e!=null){</span>
+<span class="pc bpc" id="L219" title="1 of 4 branches missed.">                        item{if(p==8&amp;&amp;r!=null)Panel(money(r.amount)+&quot; в‚Ѕ  /  &quot;+r.distance_km+getString(R.string.label_32),</span>
+<span class="pc" id="L220">                            ref(r.shift_id)+&quot;\n&quot;+r.ride_at.replace('T',' ')+&quot;\n&quot;+r.note){}</span>
+<span class="pc bpc" id="L221" title="1 of 2 branches missed.">                        else if(e!=null)Panel(category(e.expense_type_id)+&quot;  /  &quot;+money(e.amount)+&quot; в‚Ѕ&quot;,</span>
+<span class="pc" id="L222">                            ref(e.shift_id)+&quot;\n&quot;+e.spent_at.replace('T',' ')+&quot;\n&quot;+e.note){}}</span>
+<span class="fc" id="L223">                        item{Action(getString(R.string.label_57)){m.go(p+1,id)}}</span>
+<span class="fc" id="L224">                        item{Action(getString(R.string.label_58),true){confirm=true}}</span>
+                    }
+<span class="fc bfc" id="L226" title="All 2 branches covered.">                    if(p==13){</span>
+<span class="fc" id="L227">                        item{Action(getString(R.string.label_59)){m.go(15)}}</span>
+<span class="fc" id="L228">                        items(d.types){x-&gt;Panel(x.name,getString(R.string.label_60)){m.go(15,x.id)}}</span>
+                    }
+<span class="pc" id="L230">                    if(p==14)items(d.cars.reversed()){x-&gt;Panel(x.brand+&quot; &quot;+x.model,x.plate){}}</span>
+<span class="fc bfc" id="L231" title="All 4 branches covered.">                    if(p in listOf(4,5,7,9,10,12,14,15))item(key=if(p==14)d.cars.size else -1){</span>
+<span class="fc bfc" id="L232" title="All 4 branches covered.">                        val ride=p==7||p==9</span>
+<span class="fc bfc" id="L233" title="All 4 branches covered.">                        val cost=p==10||p==12</span>
+<span class="fc bfc" id="L234" title="All 4 branches covered.">                        var a by rememberSaveable{mutableStateOf(when(p){</span>
+<span class="fc bfc" id="L235" title="All 4 branches covered.">                            9-&gt;money(r!!.amount);12-&gt;money(e!!.amount);15-&gt;type?.name.orEmpty();else-&gt;&quot;&quot;})}</span>
+<span class="fc bfc" id="L236" title="All 2 branches covered.">                        var b by rememberSaveable{mutableStateOf(if(p==9)money(r!!.distance_km) else &quot;&quot;)}</span>
+<span class="fc bfc" id="L237" title="All 3 branches covered.">                        var note by rememberSaveable{mutableStateOf(when(p){9-&gt;r!!.note;12-&gt;e!!.note;else-&gt;&quot;&quot;})}</span>
+<span class="pc bfc" id="L238" title="All 3 branches covered.">                        var time by rememberSaveable{mutableStateOf(when(p){9-&gt;r!!.ride_at;12-&gt;e!!.spent_at;else-&gt;now()}.replace('T',' '))}</span>
+<span class="pc bpc" id="L239" title="1 of 4 branches missed.">                        var group by rememberSaveable{mutableLongStateOf(if(p==12)e!!.expense_type_id else types.firstOrNull()?.first?:0L)}</span>
+<span class="pc bpc" id="L240" title="1 of 6 branches missed.">                        var link by rememberSaveable{mutableLongStateOf(if(p==12)e!!.shift_id?:0L else active?.id?:0L)}</span>
+<span class="fc" id="L241">                        Column(verticalArrangement=Arrangement.spacedBy(12.dp)){</span>
+<span class="fc bfc" id="L242" title="All 2 branches covered.">                            if(p==5)Text(getString(R.string.label_61)+active!!.start_odometer+getString(R.string.label_32))</span>
+<span class="fc bfc" id="L243" title="All 2 branches covered.">                            if(cost){</span>
+<span class="pc bpc" id="L244" title="1 of 2 branches missed.">                                if(types.isEmpty())Action(getString(R.string.label_59)){m.go(15)}</span>
+<span class="pc" id="L245">                                else Pick(getString(R.string.label_62),types,group){group=it}</span>
+<span class="pc" id="L246">                                Pick(getString(R.string.label_41),listOf(0L to noShift)+shifts,link){link=it}</span>
+                            }
+<span class="fc bfc" id="L248" title="All 4 branches covered.">                            Field(when(p){4,5-&gt;getString(R.string.label_63);14-&gt;getString(R.string.label_64);15-&gt;getString(R.string.label_65);else-&gt;getString(R.string.label_66)},a){a=it}</span>
+<span class="fc bfc" id="L249" title="All 6 branches covered.">                            if(ride||p==14)Field(if(ride)getString(R.string.label_67) else getString(R.string.label_68),b){b=it}</span>
+<span class="pc bfc" id="L250" title="All 2 branches covered.">                            if(p&lt;14)Field(getString(R.string.label_69),time){time=it}</span>
+<span class="fc bfc" id="L251" title="All 6 branches covered.">                            if(p!=15&amp;&amp;p!=5)Field(if(p==14)getString(R.string.label_70) else getString(R.string.label_71),note){note=it}</span>
+<span class="fc" id="L252">                            Action(getString(R.string.label_72)){</span>
+<span class="fc" id="L253">                                val at=time.replace(' ','T')</span>
+<span class="fc" id="L254">                                val n=meter(a)</span>
+<span class="fc" id="L255">                                val amount=positive(a)</span>
+<span class="fc" id="L256">                                val km=positive(b)</span>
+<span class="fc" id="L257">                                val number=plate(note)</span>
+<span class="fc" id="L258">                                val name=a.trim()</span>
+<span class="fc" id="L259">                                when{</span>
+<span class="pc bpc" id="L260" title="1 of 4 branches missed.">                                    p&lt;14&amp;&amp;!validTime(time)-&gt;m.error=getString(R.string.label_73)</span>
+<span class="pc bpc" id="L261" title="1 of 4 branches missed.">                                    p&lt;=5&amp;&amp;n==null-&gt;m.error=getString(R.string.label_74)</span>
+<span class="fc bfc" id="L262" title="All 2 branches covered.">                                    p==4-&gt;m.save(0){add(Shift(at,n!!,note))}</span>
+<span class="fc bfc" id="L263" title="All 4 branches covered.">                                    p==5&amp;&amp;n!!&lt;active!!.start_odometer-&gt;m.error=getString(R.string.label_75)</span>
+<span class="pc bpc" id="L264" title="1 of 4 branches missed.">                                    p==5&amp;&amp;at&lt;active!!.started_at-&gt;m.error=getString(R.string.label_76)</span>
+<span class="fc bfc" id="L265" title="All 2 branches covered.">                                    p==5-&gt;m.save(0){update(active!!.copy(ended_at=at,end_odometer=n,status=&quot;CLOSED&quot;))}</span>
+<span class="pc bpc" id="L266" title="1 of 6 branches missed.">                                    (ride||cost)&amp;&amp;amount==null-&gt;m.error=getString(R.string.label_77)</span>
+<span class="pc bpc" id="L267" title="1 of 4 branches missed.">                                    ride&amp;&amp;km==null-&gt;m.error=getString(R.string.label_78)</span>
+<span class="fc bfc" id="L268" title="All 2 branches covered.">                                    p==7-&gt;m.save(1){add(Ride(active!!.id,amount!!,km!!,at,note))}</span>
+<span class="fc bfc" id="L269" title="All 2 branches covered.">                                    p==9-&gt;m.save(1){update(r!!.copy(amount=amount!!,distance_km=km!!,ride_at=at,note=note))}</span>
+<span class="pc bpc" id="L270" title="1 of 4 branches missed.">                                    cost&amp;&amp;group==0L-&gt;m.error=getString(R.string.label_79)</span>
+<span class="fc bfc" id="L271" title="All 2 branches covered.">                                    cost-&gt;m.save(2){</span>
+<span class="fc bfc" id="L272" title="All 4 branches covered.">                                        val row=Expense(group,link.takeIf{it!=0L},amount!!,at,note,id)</span>
+<span class="fc bfc" id="L273" title="All 2 branches covered.">                                        if(p==10)add(row) else update(row)</span>
+<span class="fc" id="L274">                                    }</span>
+<span class="pc bpc" id="L275" title="2 of 4 branches missed.">                                    name.isEmpty()-&gt;m.error=getString(R.string.label_80)</span>
+<span class="pc bpc" id="L276" title="1 of 6 branches missed.">                                    p==14&amp;&amp;(number==null||b.isBlank())-&gt;m.error=getString(R.string.label_81)</span>
+<span class="pc bpc" id="L277" title="1 of 4 branches missed.">                                    p==14&amp;&amp;d.cars.any{it.plate==number}-&gt;m.error=getString(R.string.label_82)</span>
+<span class="fc bfc" id="L278" title="All 2 branches covered.">                                    p==14-&gt;m.save(14){add(Car(name,b.trim(),number!!))}</span>
+<span class="pc bpc" id="L279" title="1 of 6 branches missed.">                                    d.types.any{it.id!=id&amp;&amp;it.name.equals(name,true)}-&gt;m.error=getString(R.string.label_83)</span>
+<span class="pc bpc" id="L280" title="1 of 2 branches missed.">                                    else-&gt;m.save(13){if(id==0L)add(Category(name)) else update(Category(name,id))}</span>
+                                }
+<span class="fc" id="L282">                            }</span>
+<span class="fc bfc" id="L283" title="All 4 branches covered.">                            if(p==15&amp;&amp;id!=0L)Action(getString(R.string.label_58),true){confirm=true}</span>
+<span class="fc" id="L284">                        }</span>
+<span class="fc" id="L285">                    }</span>
+<span class="fc" id="L286">                }</span>
+<span class="fc" id="L287">            }</span>
+<span class="pc bfc" id="L288" title="All 2 branches covered.">            if(confirm)AlertDialog(onDismissRequest={confirm=false},title={Text(getString(R.string.label_84))},</span>
+<span class="pc bpc" id="L289" title="1 of 2 branches missed.">                text={Text(if(p==6)getString(R.string.label_85) else getString(R.string.label_86))},</span>
+<span class="fc" id="L290">                dismissButton={TextButton({confirm=false}){Text(getString(R.string.label_87))}},</span>
+<span class="fc" id="L291">                confirmButton={TextButton({</span>
+<span class="fc" id="L292">                    confirm=false</span>
+<span class="pc bpc" id="L293" title="2 of 5 branches missed.">                    when(p){</span>
+<span class="nc" id="L294">                        6-&gt;m.save(0){remove(shift!!)}</span>
+<span class="fc" id="L295">                        8-&gt;m.save(1){remove(r!!)}</span>
+<span class="fc" id="L296">                        11-&gt;m.save(2){remove(e!!)}</span>
+<span class="pc bpc" id="L297" title="2 of 4 branches missed.">                        15-&gt;if(d.costs.any{it.expense_type_id==id})m.error=getString(R.string.label_88)</span>
+<span class="nc" id="L298">                            else m.save(13){remove(type!!)}</span>
+                    }
+<span class="fc" id="L300">                }){Text(getString(R.string.label_89))}})</span>
+          }
+<span class="fc" id="L302">        }</span>
+<span class="fc" id="L303">    }</span>
+}
+
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

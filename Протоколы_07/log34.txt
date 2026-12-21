@@ -1,0 +1,11 @@
+--------- beginning of main
+12-21 09:45:24.630  4502  4534 I TaxiPerf: Search: 132 ms
+12-21 09:45:34.211  4502  4534 I TaxiSQL : IT-07 result=1
+12-21 09:45:50.900  4502  4534 I TaxiSQL : IT-03 result=1
+12-21 09:45:58.775  4502  4534 I TaxiSQL : IT-04 result=1
+12-21 09:46:04.415  4502  4534 I TaxiSQL : IT-06 result=1
+12-21 09:46:12.434  4502  4534 I TaxiSQL : IT-01 result=1
+12-21 09:46:23.694  4502  4534 I TaxiSQL : IT-02 result=1
+12-21 09:46:28.504  4502  4534 I TaxiSQL : IT-05 result=1
+12-21 09:46:35.733  4502  4534 I TaxiSQL : IT-09 result=1
+12-21 09:46:39.495  4502  4534 I TaxiSQL : IT-08 result=1

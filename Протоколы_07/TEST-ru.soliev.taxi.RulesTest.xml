@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="ru.soliev.taxi.RulesTest" tests="21" skipped="0" failures="0" errors="0" timestamp="2026-12-21T06:45:15.963Z" hostname="HOME-PC" time="0.156">
+  <properties/>
+  <testcase name="amount" classname="ru.soliev.taxi.RulesTest" time="0.124"/>
+  <testcase name="precision" classname="ru.soliev.taxi.RulesTest" time="0.003"/>
+  <testcase name="number" classname="ru.soliev.taxi.RulesTest" time="0.0"/>
+  <testcase name="badTime" classname="ru.soliev.taxi.RulesTest" time="0.009"/>
+  <testcase name="balance" classname="ru.soliev.taxi.RulesTest" time="0.006"/>
+  <testcase name="date" classname="ru.soliev.taxi.RulesTest" time="0.0"/>
+  <testcase name="mean" classname="ru.soliev.taxi.RulesTest" time="0.002"/>
+  <testcase name="sort" classname="ru.soliev.taxi.RulesTest" time="0.003"/>
+  <testcase name="time" classname="ru.soliev.taxi.RulesTest" time="0.001"/>
+  <testcase name="zero" classname="ru.soliev.taxi.RulesTest" time="0.001"/>
+  <testcase name="comma" classname="ru.soliev.taxi.RulesTest" time="0.0"/>
+  <testcase name="empty" classname="ru.soliev.taxi.RulesTest" time="0.0"/>
+  <testcase name="penny" classname="ru.soliev.taxi.RulesTest" time="0.0"/>
+  <testcase name="range" classname="ru.soliev.taxi.RulesTest" time="0.0"/>
+  <testcase name="shift" classname="ru.soliev.taxi.RulesTest" time="0.0"/>
+  <testcase name="start" classname="ru.soliev.taxi.RulesTest" time="0.0"/>
+  <testcase name="infinite" classname="ru.soliev.taxi.RulesTest" time="0.001"/>
+  <testcase name="caseInsensitive" classname="ru.soliev.taxi.RulesTest" time="0.0"/>
+  <testcase name="invalidMeter" classname="ru.soliev.taxi.RulesTest" time="0.0"/>
+  <testcase name="negative" classname="ru.soliev.taxi.RulesTest" time="0.0"/>
+  <testcase name="badNumber" classname="ru.soliev.taxi.RulesTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

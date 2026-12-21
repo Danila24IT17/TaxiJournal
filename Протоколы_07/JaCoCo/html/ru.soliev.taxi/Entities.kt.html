@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Entities.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">ru.soliev.taxi</a> &gt; <span class="el_source">Entities.kt</span></div><h1>Entities.kt</h1><pre class="source lang-java linenums">package ru.soliev.taxi
+
+import androidx.room.*
+
+@Entity
+<span class="fc" id="L6">data class Shift(val started_at:String, val start_odometer:Int, val note:String=&quot;&quot;,</span>
+<span class="fc" id="L7">    val ended_at:String?=null, val end_odometer:Int?=null, val status:String=&quot;OPEN&quot;,</span>
+<span class="fc" id="L8">    @PrimaryKey(autoGenerate=true) val id:Long=0)</span>
+
+@Entity(indices=[Index(&quot;shift_id&quot;,&quot;ride_at&quot;)], foreignKeys=[
+    ForeignKey(entity=Shift::class,parentColumns=[&quot;id&quot;],childColumns=[&quot;shift_id&quot;],onDelete=ForeignKey.CASCADE)])
+<span class="fc" id="L12">data class Ride(val shift_id:Long, val amount:Double, val distance_km:Double,</span>
+<span class="fc" id="L13">    val ride_at:String, val note:String=&quot;&quot;, @PrimaryKey(autoGenerate=true) val id:Long=0)</span>
+
+@Entity(tableName=&quot;expense_type&quot;, indices=[Index(&quot;name&quot;,unique=true)])
+<span class="fc" id="L16">data class Category(val name:String, @PrimaryKey(autoGenerate=true) val id:Long=0)</span>
+
+@Entity(indices=[Index(&quot;expense_type_id&quot;,&quot;spent_at&quot;),Index(&quot;shift_id&quot;)],foreignKeys=[
+    ForeignKey(entity=Shift::class,parentColumns=[&quot;id&quot;],childColumns=[&quot;shift_id&quot;],onDelete=ForeignKey.SET_NULL),
+    ForeignKey(entity=Category::class,parentColumns=[&quot;id&quot;],childColumns=[&quot;expense_type_id&quot;],onDelete=ForeignKey.RESTRICT)])
+<span class="fc" id="L21">data class Expense(val expense_type_id:Long, val shift_id:Long?, val amount:Double,</span>
+<span class="fc" id="L22">    val spent_at:String, val note:String=&quot;&quot;, @PrimaryKey(autoGenerate=true) val id:Long=0)</span>
+
+@Entity
+<span class="fc" id="L25">data class Car(val brand:String,val model:String,@PrimaryKey val plate:String)</span>
+
+<span class="fc" id="L27">data class Breakdown(val name:String,val total:Double,val count:Int,val average:Double)</span>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

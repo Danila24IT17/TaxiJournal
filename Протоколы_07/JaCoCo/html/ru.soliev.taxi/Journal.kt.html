@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Journal.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">ru.soliev.taxi</a> &gt; <span class="el_source">Journal.kt</span></div><h1>Journal.kt</h1><pre class="source lang-java linenums">package ru.soliev.taxi
+
+import androidx.room.*
+import androidx.sqlite.db.SupportSQLiteDatabase
+
+@Dao
+interface Journal {
+    @Query(&quot;SELECT * FROM shift ORDER BY id DESC&quot;) fun shifts():List&lt;Shift&gt;
+    @Query(&quot;SELECT * FROM ride ORDER BY ride_at DESC,id DESC&quot;) fun rides():List&lt;Ride&gt;
+    @Query(&quot;SELECT * FROM expense ORDER BY spent_at DESC,id DESC&quot;) fun expenses():List&lt;Expense&gt;
+    @Query(&quot;SELECT * FROM expense_type ORDER BY id&quot;) fun types():List&lt;Category&gt;
+    @Query(&quot;SELECT * FROM car&quot;) fun cars():List&lt;Car&gt;
+    @Insert fun add(row:Shift):Long
+    @Insert fun add(row:Ride):Long
+    @Insert fun add(row:Expense):Long
+    @Insert fun add(row:Category):Long
+    @Insert fun add(row:Car)
+    @Update fun update(row:Shift)
+    @Update fun update(row:Ride)
+    @Update fun update(row:Expense)
+    @Update fun update(row:Category)
+    @Delete fun remove(row:Category)
+    @Delete fun remove(row:Ride)
+    @Delete fun remove(row:Expense)
+    @Delete fun remove(row:Shift)
+<span class="pc" id="L26">    @Query(&quot;&quot;&quot;SELECT t.name, SUM(e.amount) AS total, COUNT(*) AS count, AVG(e.amount) AS average</span>
+        FROM expense e JOIN expense_type t ON t.id=e.expense_type_id
+        WHERE (:sid IS NULL OR e.shift_id=:sid) AND substr(e.spent_at,1,10) BETWEEN :a AND :b
+        GROUP BY t.id ORDER BY total DESC&quot;&quot;&quot;)
+<span class="pc" id="L30">    fun groups(sid:Long?=null,a:String=&quot;&quot;,b:String=&quot;9999-12-31&quot;):List&lt;Breakdown&gt;</span>
+}
+
+<span class="fc" id="L33">@Database(entities=[Shift::class,Ride::class,Expense::class,Category::class,Car::class],version=1,exportSchema=false)</span>
+<span class="fc" id="L34">abstract class TaxiDb:RoomDatabase(){</span>
+    abstract fun journal():Journal
+    companion object {
+<span class="fc" id="L37">        val init=object:Callback(){</span>
+            override fun onCreate(db:SupportSQLiteDatabase){
+<span class="fc" id="L39">                db.execSQL(&quot;INSERT INTO expense_type(name) VALUES ('РўРѕРїР»РёРІРѕ'),('РњРѕР№РєР°'),('РљРѕРјРёСЃСЃРёСЏ Р°РіСЂРµРіР°С‚РѕСЂР°'),('РЎРІСЏР·СЊ'),('РўРћ Рё СЂРµРјРѕРЅС‚'),('РџСЂРѕС‡РµРµ')&quot;)</span>
+<span class="fc" id="L40">                db.execSQL(&quot;CREATE UNIQUE INDEX one_open ON shift(status) WHERE status='OPEN'&quot;)</span>
+<span class="fc" id="L41">                val checks=mapOf(</span>
+<span class="fc" id="L42">                    &quot;shift&quot; to &quot;NEW.start_odometer&lt;0 OR NEW.status NOT IN ('OPEN','CLOSED') OR NEW.end_odometer&lt;NEW.start_odometer OR NEW.ended_at&lt;NEW.started_at OR (NEW.status='CLOSED' AND (NEW.end_odometer IS NULL OR NEW.ended_at IS NULL))&quot;,</span>
+<span class="fc" id="L43">                    &quot;ride&quot; to &quot;NEW.amount&lt;=0 OR NEW.distance_km&lt;=0&quot;,</span>
+<span class="fc" id="L44">                    &quot;expense&quot; to &quot;NEW.amount&lt;=0&quot;,</span>
+<span class="fc" id="L45">                    &quot;expense_type&quot; to &quot;length(trim(NEW.name))=0&quot;)</span>
+<span class="fc bfc" id="L46" title="All 4 branches covered.">                for((table,condition) in checks) for(op in listOf(&quot;INSERT&quot;,&quot;UPDATE&quot;)){</span>
+<span class="fc" id="L47">                    db.execSQL(&quot;CREATE TRIGGER check_${table}_$op BEFORE $op ON $table WHEN $condition BEGIN SELECT RAISE(ABORT,'invalid'); END&quot;)</span>
+                }
+<span class="fc" id="L49">                db.execSQL(&quot;CREATE TRIGGER active_ride BEFORE INSERT ON ride WHEN (SELECT status FROM shift WHERE id=NEW.shift_id)='CLOSED' BEGIN SELECT RAISE(ABORT,'closed'); END&quot;)</span>
+<span class="fc" id="L50">            }</span>
+        }
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

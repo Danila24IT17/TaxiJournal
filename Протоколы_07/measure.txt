@@ -1,0 +1,12 @@
+--------- beginning of main
+12-21 09:46:49.562  4893  4972 I TaxiTiming: run=0 search=212 report=580
+12-21 09:46:51.420  4893  4972 I TaxiTiming: run=1 search=212 report=547
+12-21 09:46:53.126  4893  4972 I TaxiTiming: run=2 search=173 report=536
+12-21 09:46:54.946  4893  4972 I TaxiTiming: run=3 search=513 report=557
+12-21 09:46:56.675  4893  4972 I TaxiTiming: run=4 search=201 report=535
+12-21 09:46:58.321  4893  4972 I TaxiTiming: run=5 search=184 report=502
+12-21 09:47:00.058  4893  4972 I TaxiTiming: run=6 search=184 report=518
+12-21 09:47:01.669  4893  4972 I TaxiTiming: run=7 search=186 report=498
+12-21 09:47:03.286  4893  4972 I TaxiTiming: run=8 search=198 report=512
+12-21 09:47:04.873  4893  4972 I TaxiTiming: run=9 search=151 report=484
+12-21 09:47:06.486  4893  4972 I TaxiTiming: run=10 search=189 report=458

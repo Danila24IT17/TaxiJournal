@@ -1,0 +1,25 @@
+
+ru.soliev.taxi.DataTest:.............
+ru.soliev.taxi.JourneyTest:
+Error in summary(ru.soliev.taxi.JourneyTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 20000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:755)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:362)
+	at ru.soliev.taxi.JourneyTest.see(JourneyTest.kt:23)
+	at ru.soliev.taxi.JourneyTest.summary(JourneyTest.kt:58)
+......
+
+Time: 60.501
+There was 1 failure:
+1) summary(ru.soliev.taxi.JourneyTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 20000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:755)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:362)
+	at ru.soliev.taxi.JourneyTest.see(JourneyTest.kt:23)
+	at ru.soliev.taxi.JourneyTest.summary(JourneyTest.kt:58)
+
+FAILURES!!!
+Tests run: 20,  Failures: 1
+
+
+Generated code coverage data to /data/data/ru.soliev.taxi.testing/files/test.ec

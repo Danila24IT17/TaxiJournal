@@ -1,0 +1,4 @@
+--------- beginning of main
+--------- beginning of system
+12-21 00:22:41.448  4928  4945 I TaxiPerf: Search: 65 ms
+12-21 00:28:45.005  5554  5575 I TaxiPerf: Search: 88 ms

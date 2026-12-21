@@ -1,0 +1,8 @@
+
+ru.soliev.taxi.TimingTest:.
+
+Time: 23.115
+
+OK (1 test)
+
+

@@ -1,0 +1,10 @@
+
+ru.soliev.taxi.DataTest:.............
+ru.soliev.taxi.JourneyTest:.........
+
+Time: 102.081
+
+OK (22 tests)
+
+
+Generated code coverage data to /data/data/ru.soliev.taxi.testing/files/test.ec
